@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuacaKu - Informasi Cuaca</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass { background: rgba(255,255,255,.13); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.2); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-white">
+  <main class="mx-auto max-w-5xl px-5 py-10">
+    <header class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.25em] text-cyan-300">Informasi cuaca</p>
+        <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Cuaca<span class="text-cyan-300">Ku.</span></h1>
+        <p class="mt-2 text-slate-300">Pantau kondisi cuaca kota pilihanmu secara langsung.</p>
+      </div>
+      <div class="rounded-2xl glass px-4 py-3 text-sm text-slate-200">
+        <span class="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+        Data langsung dari Open-Meteo
+      </div>
+    </header>
+
+    <section class="rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-6 shadow-2xl shadow-blue-950/40 sm:p-9">
+      <form id="search-form" class="flex flex-col gap-3 sm:flex-row">
+        <label for="city-input" class="sr-only">Nama kota</label>
+        <input id="city-input" type="text" value="Tanjung Pinang" placeholder="Masukkan nama kota..."
+          class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/15 px-5 py-4 text-white outline-none placeholder:text-blue-100 focus:ring-2 focus:ring-white" />
+        <button id="search-button" class="rounded-xl bg-white px-7 py-4 font-bold text-blue-700 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60" type="submit">Cari Cuaca</button>
+      </form>
+
+      <div id="status" class="mt-5 text-sm text-blue-100" role="status">Mengambil data cuaca...</div>
+
+      <div id="weather-content" class="mt-8 hidden">
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <p id="location-name" class="text-xl font-semibold"></p>
+            <p id="current-date" class="mt-1 text-sm text-blue-100"></p>
+            <div class="mt-5 flex items-center gap-4">
+              <span id="weather-icon" class="text-7xl" aria-hidden="true">☀️</span>
+              <div>
+                <p class="text-6xl font-extrabold tracking-tight"><span id="temperature">--</span><span class="text-3xl">°C</span></p>
+                <p id="weather-description" class="mt-1 text-blue-100"></p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 md:w-72">
+            <div class="glass rounded-2xl p-4"><p class="text-sm text-blue-100">Terasa seperti</p><p class="mt-2 text-2xl font-bold"><span id="feels-like">--</span>°C</p></div>
+            <div class="glass rounded-2xl p-4"><p class="text-sm text-blue-100">Kelembapan</p><p class="mt-2 text-2xl font-bold"><span id="humidity">--</span>%</p></div>
+            <div class="glass rounded-2xl p-4"><p class="text-sm text-blue-100">Kecepatan angin</p><p class="mt-2 text-2xl font-bold"><span id="wind">--</span> <span class="text-sm">km/j</span></p></div>
+            <div class="glass rounded-2xl p-4"><p class="text-sm text-blue-100">Curah hujan</p><p class="mt-2 text-2xl font-bold"><span id="rain">--</span> <span class="text-sm">mm</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <div class="mb-4 flex items-end justify-between">
+        <div><p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Prakiraan</p><h2 class="mt-1 text-2xl font-bold">Cuaca 5 Hari</h2></div>
+        <p class="text-xs text-slate-400">Perkiraan harian</p>
+      </div>
+      <div id="forecast" class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div class="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-slate-400 sm:col-span-5">Prakiraan akan muncul setelah data berhasil dimuat.</div>
+      </div>
+    </section>
+
+    <footer class="mt-12 border-t border-white/10 pt-6 text-center text-xs leading-6 text-slate-500">
+      <p>CuacaKu — Website pembelajaran HTML, Tailwind CSS, dan JavaScript.</p>
+      <p>Data cuaca disediakan oleh <a class="text-cyan-300 underline" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo API</a>.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
